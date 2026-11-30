@@ -11,13 +11,9 @@ namespace WolfoFixes
     {
         public static void Start()
         {
-            DeathRewards remove = Addressables.LoadAssetAsync<GameObject>(key: "RoR2/DLC4/ScavSanctum/ScavSanctum1Body.prefab").WaitForCompletion().GetComponent<DeathRewards>();
+            DeathRewards remove = Addressables.LoadAssetAsync<GameObject>(key: "RoR2/Base/LunarWisp/LunarWispBodyKarma.prefab").WaitForCompletion().GetComponent<DeathRewards>();
             remove.logUnlockableDef = null;
-            remove = Addressables.LoadAssetAsync<GameObject>(key: "RoR2/DLC4/ScavSanctum/ScavSanctum2Body.prefab").WaitForCompletion().GetComponent<DeathRewards>();
-            remove.logUnlockableDef = null;
-            remove = Addressables.LoadAssetAsync<GameObject>(key: "RoR2/DLC4/ScavSanctum/ScavSanctum3Body.prefab").WaitForCompletion().GetComponent<DeathRewards>();
-            remove.logUnlockableDef = null;
-
+     
             On.RoR2.Stats.StatManager.OnServerGameOver += CountEclipseSimuAsWins;
 
 

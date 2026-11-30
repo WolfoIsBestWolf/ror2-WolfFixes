@@ -11,12 +11,10 @@ namespace WolfoFixes
 
         public static void CallLate()
         {
-            //DLC3 weird tag stuff
-            //Randomly got rebirth blacklisted;
-           
-            RemoveTag(RoR2Content.Items.CaptainDefenseMatrix, ItemTag.HiddenForDroneBuffIcon);
+            //Only key missing it.
+            AddTag(RoR2Content.Items.ArtifactKey, ItemTag.CannotTransform);
 
-            //Better DroneBuffArrow stuff
+            //Better DroneBuffArrow stuff. Basically anything they might have for any reason.
             AddTag(RoR2Content.Items.BoostHp, ItemTag.HiddenForDroneBuffIcon);
             AddTag(RoR2Content.Items.BoostDamage, ItemTag.HiddenForDroneBuffIcon);
             AddTag(RoR2Content.Items.BoostAttackSpeed, ItemTag.HiddenForDroneBuffIcon);
@@ -28,24 +26,17 @@ namespace WolfoFixes
             AddTag(RoR2Content.Items.MonsoonPlayerHelper, ItemTag.HiddenForDroneBuffIcon);
             AddTag(DLC1Content.Items.GummyCloneIdentifier, ItemTag.HiddenForDroneBuffIcon);
 
-            AddTag(DLC1Content.Items.CloverVoid, ItemTag.DevotionBlacklist);
+            AddTag(DLC1Content.Items.CloverVoid, ItemTag.DevotionBlacklist); //Does not function
 
 
 
             #region Tag Fixes
-
             RemoveTag(RoR2Content.Items.FlatHealth, ItemTag.OnKillEffect); //Remove OnkillTag
             AddTag(DLC1Content.Items.MoveSpeedOnKill, ItemTag.OnKillEffect); //Missed Tag
             AddTag(DLC1Content.Items.MushroomVoid, ItemTag.SprintRelated); //Missed Tag
             RoR2Content.Items.ParentEgg.tags[0] = ItemTag.Healing;
 
             AddTag(RoR2Content.Items.BonusGoldPackOnKill, ItemTag.AIBlacklist); //Enemies cannot use Gold
-
-            AddTag(RoR2Content.Items.MonstersOnShrineUse, ItemTag.AIBlacklist);
-            AddTag(RoR2Content.Items.GoldOnHit, ItemTag.AIBlacklist);
-            AddTag(RoR2Content.Items.LunarTrinket, ItemTag.AIBlacklist);
-            AddTag(RoR2Content.Items.FocusConvergence, ItemTag.AIBlacklist);
-            AddTag(DLC2Content.Items.OnLevelUpFreeUnlock, ItemTag.AIBlacklist);
 
             #endregion
 
@@ -63,23 +54,16 @@ namespace WolfoFixes
             #region AI Blacklist
             #region White, Green, Red
 
-            AddTag(RoR2Content.Items.FlatHealth, EvolutionBlacklist); //Useless,
-
             AddTag(RoR2Content.Items.Infusion, ItemTag.AIBlacklist); //Useless
-            AddTag(DLC1Content.Items.PrimarySkillShuriken, EvolutionBlacklist); //Borderline for runs, Keeping in Vfields
-
+           
             AddTag(DLC3Content.Items.ShieldBooster, ItemTag.AIBlacklist); //Damage reflection items aren't for enemies
             #endregion
-            #region Red
-            AddTag(RoR2Content.Items.BarrierOnOverHeal, EvolutionBlacklist); //Useless
-            AddTag(DLC1Content.Items.MoreMissile, EvolutionBlacklist);       //Useless
-            #endregion
+          
             #region Boss
             AddTag(RoR2Content.Items.TitanGoldDuringTP, ItemTag.AIBlacklist); //Cant use
             AddTag(RoR2Content.Items.SprintWisp, ItemTag.AIBlacklist); //Cant use, or OP
             AddTag(DLC1Content.Items.MinorConstructOnKill, ItemTag.AIBlacklist);  //Cant use
-            AddTag(RoR2Content.Items.SiphonOnLowHealth, ItemTag.AIBlacklist); //Already on BrotherBlacklist
-
+          
             //Mithrix would also be affected by these tags so keep that in mind
             AddTag(RoR2Content.Items.RoboBallBuddy, Tags.ScavengerBlacklist); //Op Confusing
             AddTag(RoR2Content.Items.RoboBallBuddy, Tags.EvolutionBlacklist); //Op Confusing
@@ -87,26 +71,11 @@ namespace WolfoFixes
             #endregion
             #region Lunar
             AddTag(DLC1Content.Items.LunarSun, ItemTag.AIBlacklist); //Too hard against Melee
-            AddTag(DLC1Content.Items.RandomlyLunar, ItemTag.AIBlacklist);
-
             #endregion
             #region Void
-            AddTag(DLC1Content.Items.ElementalRingVoid, EvolutionBlacklist); //Unfun
             AddTag(DLC1Content.Items.ExplodeOnDeathVoid, EvolutionBlacklist); //Op
             AddTag(DLC1Content.Items.ExplodeOnDeathVoid, ScavengerBlacklist); //Op
 
-            #endregion
-            #region Modded
-            ItemDef tempDef = ItemCatalog.GetItemDef(ItemCatalog.FindItemIndex("WatchMetronome"));
-            if (tempDef != null)
-            {
-                AddTag(tempDef, ItemTag.AIBlacklist);
-            }
-            tempDef = ItemCatalog.GetItemDef(ItemCatalog.FindItemIndex("VV_ITEM_EHANCE_VIALS_ITEM"));
-            if (tempDef != null)
-            {
-                AddTag(tempDef, ItemTag.AIBlacklist);
-            }
             #endregion
             #endregion
           
@@ -140,7 +109,7 @@ namespace WolfoFixes
             RoR2Content.Items.RandomDamageZone.tags[0] = ItemTag.Damage; //Utility???
             DLC1Content.Items.HalfSpeedDoubleHealth.tags[0] = ItemTag.Healing; //Utility???
             DLC1Content.Items.LunarSun.tags[0] = ItemTag.Damage; //Utility???
-            RoR2Content.Items.LunarUtilityReplacement.tags[0] = ItemTag.Healing; //This Heals you
+            RoR2Content.Items.LunarUtilityReplacement.tags[0] = ItemTag.Healing; //This Heals you, could both Heal+Util ig.
 
             AddTag(RoR2Content.Items.ShieldOnly, ItemTag.Healing); //HealthUp
             #endregion

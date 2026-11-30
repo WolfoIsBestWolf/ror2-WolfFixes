@@ -61,10 +61,10 @@ namespace WolfoLibrary
 
         public static DirectorCard GetDirectorCard(ref DirectorCard[] insert, string LookingFor)
         {
-            //WolfoLib.log.LogWarning(insert);
+            //Log.log.LogWarning(insert);
             for (int i = 0; i < insert.Length; i++)
             {
-                //WolfoLib.log.LogWarning(insert[i].GetSpawnCard());
+                //Log.log.LogWarning(insert[i].GetSpawnCard());
                 if (insert[i].GetSpawnCard() && insert[i].GetSpawnCard().name.EndsWith(LookingFor))
                 {
                     return insert[i];

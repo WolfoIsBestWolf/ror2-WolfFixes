@@ -1,5 +1,6 @@
 using Newtonsoft.Json.Utilities;
 using RoR2;
+using RoR2.Navigation;
 using RoR2.Stats;
 using System;
 using System.Collections.Generic;
@@ -11,6 +12,37 @@ namespace WolfoLibrary.Testing
 {
     class Commands_Lists
     {
+        private static List<GameObject> marked;
+        [ConCommand(commandName = "nodegraph_flag", flags = ConVarFlags.Cheat, helpText = "Enables/disables overlay drawing of the specified nodegraph. Format: {shouldDraw} {graphType} {flag}")]
+        private static void CCDebugSceneDrawNodegraph(ConCommandArgs args)
+        {
+            NodeFlags flag = (NodeFlags)args.GetArgInt(0);
+            Debug.Log("Marking all nodes with flag: "+flag);
+
+            if (marked != null)
+            {
+                for (int i = 0; i < marked.Count; i++)
+                {
+                    GameObject.Destroy(marked[i]);
+                }
+            }
+           
+            marked = new List<GameObject>();
+
+            foreach (var node in SceneInfo.instance.groundNodes.nodes)
+            {
+                if (node.flags.HasFlag(flag))
+                {
+                    GameObject marker = GameObject.CreatePrimitive(PrimitiveType.Cylinder);
+                    marker.transform.position = node.position;
+                    marker.GetComponent<MeshRenderer>().material.shader = null;
+                    marked.Add(marker);
+                }
+            }
+        }
+
+
+
         [ConCommand(commandName = "list_mystats", flags = ConVarFlags.None, helpText = "List all StatDefs")]
         public static void CCList_CurrentStats(ConCommandArgs args)
         {

@@ -2,6 +2,7 @@
 using Mono.Cecil.Cil;
 using MonoMod.Cil;
 using RoR2;
+using RoR2.Items;
 using RoR2.Navigation;
 using System;
 using UnityEngine;
@@ -15,7 +16,6 @@ namespace WolfoFixes
         public static void Start()
         {
 
-            IL.RoR2.CharacterBody.RecalculateStats += FixBolsteringLanternBeingPlus10;
             IL.RoR2.CharacterBody.RecalculateStats += FixStoneFluxBeingAppliedTwice;
 
             IL.RoR2.GlobalEventManager.ProcessHitEnemy += FixChargedPerferatorCrit;
@@ -44,30 +44,42 @@ namespace WolfoFixes
             IL.RoR2.HealthComponent.TakeDamageProcess += FixParryConsumedOn0Damage0ProcAttacks;
 
             //Shouldn't apply them like Enforcer
-            var SpawnAltar = Addressables.LoadAssetAsync<GameObject>(key: "RoR2/DLC4/SpawnAltar/SpawnAltar.prefab").WaitForCompletion().GetComponent<HoldoutZoneController>();
-            SpawnAltar.ignoreRadiusModifiers = true;
-            SpawnAltar.applyFocusConvergence = false;
+            //var SpawnAltar = Addressables.LoadAssetAsync<GameObject>(key: "RoR2/DLC4/SpawnAltar/SpawnAltar.prefab").WaitForCompletion().GetComponent<HoldoutZoneController>();
+            //SpawnAltar.ignoreRadiusModifiers = true;
+            //SpawnAltar.applyFocusConvergence = false;
+
+
+            IL.RoR2.LunarDetonatorPassiveAttachment.DamageListener.OnDamageDealtServer += FixEssenceOfHeresyNotStacking;
+
+            ItemRelationshipProvider voidItems = Addressables.LoadAssetAsync<ItemRelationshipProvider>(key: "RoR2/DLC1/Common/ContagiousItemProvider.asset").WaitForCompletion();
+            ItemDef.Pair voidMega = new ItemDef.Pair()
+            {
+                itemDef1 = Addressables.LoadAssetAsync<ItemDef>(key: "RoR2/DLC3/Items/ShockDamageAura/ShockDamageAura.asset").WaitForCompletion(),
+                itemDef2 = Addressables.LoadAssetAsync<ItemDef>(key: "RoR2/DLC1/VoidMegaCrabItem.asset").WaitForCompletion(),
+            };
+            HG.ArrayUtils.ArrayAppend(ref voidItems.relationships, voidMega);
         }
 
-        private static void FixBolsteringLanternBeingPlus10(ILContext il)
+        private static void FixEssenceOfHeresyNotStacking(ILContext il)
         {
             ILCursor c = new ILCursor(il);
             bool a = c.TryGotoNext(MoveType.After,
-            x => x.MatchLdsfld("RoR2.DLC2Content/Buffs", "AttackSpeedPerNearbyAllyOrEnemyBuff"),
-            x => x.MatchCall("RoR2.CharacterBody", "GetBuffCount"));
-            bool b = c.TryGotoNext(MoveType.After,
-            x => x.MatchLdsfld("RoR2.DLC2Content/Buffs", "AttackSpeedPerNearbyAllyOrEnemyBuff"),
-            x => x.MatchCall("RoR2.CharacterBody", "GetBuffCount"));
-            if (a & b)
+            x => x.MatchLdcR4(10f));
+            if (a)
             {
-                c.EmitDelegate<Func<int, int>>((buffcount) =>
+                c.Emit(OpCodes.Ldarg_1);
+                c.EmitDelegate<Func<float, DamageReport, float>>((duration, dmg) =>
                 {
-                    return 0;
+                    if (dmg.attackerMaster && dmg.attackerMaster.inventory)
+                    {
+                        return duration * dmg.attackerMaster.inventory.GetItemCountEffective(RoR2Content.Items.LunarSpecialReplacement);
+                    }
+                    return duration;
                 });
             }
             else
             {
-                WolfFixes.log.LogError("IL Failed : FixBolsteringLanternBeingPlus10");
+                WolfFixes.log.LogError("IL Failed : FixEssenceOfHeresyNotStacking");
             }
         }
 
@@ -76,23 +88,22 @@ namespace WolfoFixes
             ILCursor c = new ILCursor(il);
             bool a = c.TryGotoNext(MoveType.After,
             x => x.MatchLdsfld("RoR2.DLC2Content/Buffs", "lunarruin"),
-            x => x.MatchCallvirt("RoR2.CharacterBody", "HasBuff"));
+            x => x.MatchCallvirt("RoR2.CharacterBody", "GetBuffCount"));
 
             if (a)
             {
                 c.Emit(OpCodes.Ldarg_1);
-                c.EmitDelegate<Func<bool, DamageInfo, bool>>((var, self) =>
+                c.EmitDelegate<Func<int, DamageInfo, int>>((var, self) =>
                 {
                     if (self.delayedDamageSecondHalf)
                     {
-                        return false;
+                        return 0;
                     }
                     return var;
                 });
             }
             else
             {
-                //IL.RoR2.HealthComponent.TakeDamageProcess -= FixWEchoDoubleDippingLunarRuin; //This kills, the computer
                 WolfFixes.log.LogError("IL Failed : FixWEchoDoubleDippingLunarRuin");
             }
         }

@@ -199,6 +199,7 @@ namespace WolfoFixes
 
             //Only ever possible to get 1 stack so shouldn't show x1.
             DLC2Content.Buffs.Boosted.canStack = false;
+            DLC4Content.Buffs.MidasTouchFrozen.canStack = false;
 
 
             RoR2.Stats.StatDef.highestLunarPurchases.displayToken = "STATNAME_HIGHESTLUNARPURCHASES";
@@ -209,6 +210,15 @@ namespace WolfoFixes
             RoR2Content.DroneDefs.MissileDrone.bodyPrefab.GetComponent<CharacterBody>().bodyColor.a = 1;
             RoR2Content.DroneDefs.MissileDrone.remoteOpBody.GetComponent<CharacterBody>().bodyColor.a = 1;
 
+
+            //Fix Soulbound alt objective 
+            DLC4Content.CursedBookSpells.Clarity.requiredPage = false;
+            DLC4Content.CursedBookSpells.Die.requiredPage = true;
+            DLC4Content.CursedBookSpells.SwarmOfFeralToddlers.requiredPage = false;
+            DLC4Content.CursedBookSpells.UpgradeItem.requiredPage = false;
+            DLC4Content.CursedBookSpells.WarpGate.requiredPage = false;
+            DLC4Content.CursedBookSpells.TeamInvisibility.requiredPage = false;
+            DLC4Content.CursedBookSpells.Purify.requiredPage = false;
         }
 
 

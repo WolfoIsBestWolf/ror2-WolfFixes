@@ -1,5 +1,6 @@
 ﻿using RoR2;
 using UnityEngine;
+using UnityEngine.AddressableAssets;
 
 
 namespace WolfoFixes
@@ -11,6 +12,10 @@ namespace WolfoFixes
         {
             On.RoR2.PickupPickerController.SetOptionsInternal += OptionPickup_Fixes;
 
+            PickupDisplay CommandCube = Addressables.LoadAssetAsync<GameObject>(key: "RoR2/Base/Command/CommandCube.prefab").WaitForCompletion().transform.GetChild(0).GetComponent<PickupDisplay>();
+            var temp = CommandCube.hexParticleEffect;
+            CommandCube.hexParticleEffect = CommandCube.cursedParticleEffect;
+            CommandCube.cursedParticleEffect = temp;
         }
 
         private static void OptionPickup_Fixes(On.RoR2.PickupPickerController.orig_SetOptionsInternal orig, PickupPickerController self, PickupPickerController.Option[] newOptions)
@@ -20,22 +25,7 @@ namespace WolfoFixes
             if (index != null)
             {
                 //Void Command Essence lacks particles.
-                if (self.name.StartsWith("Command"))
-                {
-                    if (index.pickupDisplay)
-                    {
-                        var pickupDef = index.pickupState.pickupIndex.pickupDef;
-                        if (pickupDef.itemTier >= ItemTier.VoidTier1 && pickupDef.itemTier <= ItemTier.VoidBoss)
-                        {
-                            //Not default token so double checking
-                            if (Language.english.TokenIsRegistered("ARTIFACT_COMMAND_CUBE_PINK_NAME"))
-                            {
-                                self.gameObject.GetComponent<GenericDisplayNameProvider>().displayToken = "ARTIFACT_COMMAND_CUBE_PINK_NAME";
-                            }
-                        }
-                    }
-                }
-                else
+                if (!self.name.StartsWith("Command"))
                 {
                     //Fix Aur fragment not spinning on clients
                     if (self.transform.childCount == 0)

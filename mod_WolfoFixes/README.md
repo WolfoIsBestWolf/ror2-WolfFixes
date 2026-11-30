@@ -18,7 +18,6 @@ Corrects or details various wrong item, survivor, drone, admin command descripti
 
 
 ## Item & EquipmentFixes
-Bolstering Lantern giving 10% more attack speed per buff than intended. *(+20% rather than +10%)*
 
 Warped Echo echoed hits no longer activating Planula & Repulsion Armor Plate. *(It worked in some prior versions)*\
 Warped Echo echoed hits double-dipping some damage *increases* of the attacker. *(i.e. Watch, Lunar Ruin)*\
@@ -26,8 +25,6 @@ Warped Echo echoed hits double-dipping some damage *increases* of the attacker. 
 Deus Ex Machina Blessing being consumed on attacks that cannot proc. *(0 damage or 0 procCoefficient attacks)*
 
 Stone Flux Pauldron reducing speed twice. *(-200% rather than -100%)*
- 
-Hearty Stew never working on certain amounts of Eclipse curse. *(Due to a floating point discrepancy)*
 
 Most AC debuffs activating Growth Nectar. 
 *(Only buffs specifically tagged to not work with Nectar dont activate it, instead of more logically filtering out debuffs automatically.)*
@@ -74,11 +71,6 @@ Captain Beacons being unable to crit.
 
 Drifter's Tinker being able to apply 3 debuffs that do literally nothing.
 ```
-Player Visuals:
-Bandit skins missing accessories.
-Engineer's DLC4 skin using the wrong model for Grenades.
-
-Railgunners Scope being more opaque than in the past
 
 "DroneBuff" icon not appearing for non-drone mechanical allies, despite those being buffed as well.\
 "DroneBuff" icon not disappearing, if related item effects disappear.
@@ -95,7 +87,7 @@ Lunar Golems only being able to spawn on places that have a ceiling.
 Childs are now immune to the sun. *(Like Parents)*  \
 Twisted Scavengers are now immune to void implosions. *(Like other final bosses)*
 
-Drones no longer leave a repairable drone, dulicating themselves, if they have a revive.
+Hermit Crab now properly included in Dissonance spawn pool.
 
  ```
 Mob Visuals:
@@ -118,7 +110,9 @@ Simu-Sanctuary & Simu-Commencement not being able to spawn Lunar Pods. *(But the
 A Bulwarks Ambry using the wrong DLC1 spawn pool\
 A Bulwarks Ambry spawning the wrong Alpha & XI Construct
  
-Child & Grandparent not spawning during Parent family event.
+Child & Grandparent not spawning during Parent family event.\
+Shruum not spawning during the Mushroom family event.\
+Hermit Crab not spawning with Artifact of Disonance.
 
 ## Gameplay Other Fixes
 

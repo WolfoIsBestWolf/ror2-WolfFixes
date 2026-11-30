@@ -58,11 +58,11 @@ namespace WolfoFixes
         {
             bool simulacrumAdds = BepInEx.Bootstrap.Chainloader.PluginInfos.ContainsKey("Wolfo.SimulacrumAdditions");
 
-            if (simulacrumAdds == false)
+            if (simulacrumAdds == true)
             {
                 //Simulacrum normally has no Shrines of Chance
                 InfiniteTowerRun infiniteTowerRun = Addressables.LoadAssetAsync<GameObject>(key: "ba84d17b27db8b84d925071b4af1e352").WaitForCompletion().GetComponent<InfiniteTowerRun>();
-                HG.ArrayUtils.ArrayAppend(ref infiniteTowerRun.blacklistedItems, DLC2Content.Items.ExtraShrineItem);
+                HG.ArrayUtils.ArrayRemoveAtAndResize(ref infiniteTowerRun.blacklistedItems, 5);
 
             }
 

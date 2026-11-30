@@ -11,18 +11,8 @@ namespace WolfoFixes
         {
             On.RoR2.CharacterModel.IsAurelioniteAffix += DontRemoveGildedVisualsOnDeath;
 
-            SkinDefParams skinBandit2Default_params = Addressables.LoadAssetAsync<SkinDefParams>(key: "RoR2/Base/Bandit2/skinBandit2Default_params.asset").WaitForCompletion();
-   
-            GameObject Bandit2AccessoriesMesh = skinBandit2Default_params.gameObjectActivations[0].gameObject.transform.parent.GetChild(0).gameObject;
-            HG.ArrayUtils.ArrayAppend(ref skinBandit2Default_params.gameObjectActivations, new SkinDefParams.GameObjectActivation
-            {
-                shouldActivate = true,
-                gameObject = Bandit2AccessoriesMesh,
-            });
-
-
-            SkinDefParams skinEngiAltHallow_params = Addressables.LoadAssetAsync<SkinDefParams>(key: "RoR2/Base/Engi/skinEngiAltHallow_params.asset").WaitForCompletion();
-            skinEngiAltHallow_params.projectileGhostReplacements[0].ghostReplacementAddress = new AssetReferenceT<GameObject>("4265a82c362606947bd759e23ee1deea");
+            Addressables.LoadAssetAsync<SkinDef>(key: "RoR2/DLC4/CommandoUmbras/skinCommandoUmbraSilly.asset").WaitForCompletion().skinDefParamsAddress = new AssetReferenceT<SkinDefParams>("ddea2911124f91848843b8ed44eb5b66");
+            Addressables.LoadAssetAsync<SkinDef>(key: "RoR2/DLC4/CommandoUmbras/skinCommandoUmbraMonarch.asset").WaitForCompletion().skinDefParamsAddress = new AssetReferenceT<SkinDefParams>("46385ce7b3002e44d8e6459312657919");
         }
 
         private static bool DontRemoveGildedVisualsOnDeath(On.RoR2.CharacterModel.orig_IsAurelioniteAffix orig, CharacterModel self)

@@ -99,10 +99,6 @@ namespace WolfoFixes
             DccsPool dpArtifactWorld02Monsters = Addressables.LoadAssetAsync<DccsPool>(key: "RoR2/DLC2/artifactworld02/dpArtifactWorld02Monsters.asset").WaitForCompletion();
             dpArtifactWorld02Monsters.poolCategories[0].includedIfConditionsMet[0].dccs = Addressables.LoadAssetAsync<DirectorCardCategorySelection>(key: "RoR2/DLC2/artifactworld02/dccsArtifactWorld02Monsters_DLC1.asset").WaitForCompletion();
 
-            //Yellow Printers should NOT spawn on stage 1.
-            // DirectorCardCategorySelection dccsVillageInteractables_DLC2 = Addressables.LoadAssetAsync<DirectorCardCategorySelection>(key: "RoR2/DLC2/village/dccsVillageInteractables_DLC2.asset").WaitForCompletion();
-            //dccsVillageInteractables_DLC2.categories[5].cards[3].minimumStageCompletions = 1;
-
             //This still contains MajorConstructs
             //This still contains wrong Alpha constructs
             DirectorCardCategorySelection dccsArtifactWorld03MonstersDLC1 = Addressables.LoadAssetAsync<DirectorCardCategorySelection>(key: "eca601c0708cfe940b371b5cae6a4872").WaitForCompletion();
@@ -114,17 +110,26 @@ namespace WolfoFixes
 
             //Parent Family missing Grandparent & Child
             DirectorCardCategorySelection dccsParentFamily = Addressables.LoadAssetAsync<DirectorCardCategorySelection>(key: "359a1dff413474745a1d4076c1b26aa7").WaitForCompletion();
-            dccsParentFamily.AddCard(0, new DirectorCard
+            int index = dccsParentFamily.AddCategory("Champion", 2);
+            dccsParentFamily.AddCard(index, new DirectorCard
             {
-                spawnCardReference = new AssetReferenceT<SpawnCard>("1d23f78593a91a04f818ca9895f4e7d7"),
+                spawnCardReference = new AssetReferenceT<SpawnCard>("1d23f78593a91a04f818ca9895f4e7d7"), //cscGrandparent
                 selectionWeight = 1,
             });
             dccsParentFamily.AddCard(0, new DirectorCard
             {
-                spawnCardReference = new AssetReferenceT<SpawnCard>("db1a26c64dfaf5043949b2aedf193269"),
+                spawnCardReference = new AssetReferenceT<SpawnCard>("db1a26c64dfaf5043949b2aedf193269"), //cscChild
                 selectionWeight = 1,
             });
-
+            //Add Mushroom Boss to Mushroom Family
+            DirectorCardCategorySelection dccsMushroomFamily = Addressables.LoadAssetAsync<DirectorCardCategorySelection>(key: "b2e723c63d36bcc40b597706bacd0389").WaitForCompletion();
+            index = dccsMushroomFamily.AddCategory("Champion", 2); 
+            dccsMushroomFamily.AddCard(index, new DirectorCard
+            {
+                spawnCardReference = new AssetReferenceT<SpawnCard>("0e14a7ed2e4647a4b8d21a47b5680590"), //cscBigMush
+                selectionWeight = 1,
+            });
+           
 
             //Gup Family missing Geep & Gip
             //Maybe a bit of overstep
@@ -140,21 +145,17 @@ namespace WolfoFixes
                 selectionWeight = 1,
             });*/
 
-
-
-
-
             //Hermit Crab missing from Dissonance
-            /*DirectorCardCategorySelection dccsMixEnemy = Addressables.LoadAssetAsync<DirectorCardCategorySelection>(key: "0453bb766b3ba0448943dd0b703996cb").WaitForCompletion();
-            if (FindSpawnCard(ref dccsMixEnemy.categories[2].cards, "Crab") == -1)
+            DirectorCardCategorySelection dccsMixEnemy = Addressables.LoadAssetAsync<DirectorCardCategorySelection>(key: "0453bb766b3ba0448943dd0b703996cb").WaitForCompletion();
+            if (DccsUtil.FindSpawnCard(ref dccsMixEnemy.categories[2].cards, "Crab") == -1)
             {
                 dccsMixEnemy.AddCard(2, new DirectorCard
                 {
                     spawnCardReference = new AssetReferenceT<SpawnCard>("844c7cf8f1b6c8b4aa77e082386174b9"),
                     selectionWeight = 1,
-                    spawnDistance = DirectorCore.MonsterSpawnDistance.Far
+                    spawnDistance = DirectorCore.MonsterSpawnDistance.Standard
                 });
-            }*/
+            }
         }
 
         public static void SpawnCardFixes()

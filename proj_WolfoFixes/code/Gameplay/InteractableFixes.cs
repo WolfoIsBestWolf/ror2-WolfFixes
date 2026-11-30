@@ -27,13 +27,26 @@ namespace WolfoFixes
 
             On.EntityStates.DroneCombiner.DroneCombinerCombining.OnDeserialize += FixBrokenAH_DroneCombinerCombining_OnDeserialize;
 
-            On.RoR2.DLC4CatastropheProvider.GetTeamBalancedPageCount += FixPageCountRequirement;
+            BasicPickupDropTable dtMimic = PickupDropTable.CreateInstance<BasicPickupDropTable>();
+            dtMimic.name = "dtMimic";
+            dtMimic.tier1Weight = 0.8f;
+            dtMimic.tier2Weight = 0.2f;
+            dtMimic.tier3Weight = 0.01f;
+            dtMimic.canDropBeReplaced = false;
+            dtMimic.requiredItemTags = new ItemTag[] { ItemTag.CanBeRental };
+            Addressables.LoadAssetAsync<GameObject>(key: "RoR2/DLC4/Mimic/MimicBody.prefab").WaitForCompletion().GetComponent<ChestBehavior>().dropTable = dtMimic;
+
+
+            GameObject ShrineHalcyonite0 = Addressables.LoadAssetAsync<GameObject>(key: "c10fd181efcffc24f8fed4c2f246fac8").WaitForCompletion();
+            GameObject ShrineHalcyonite1 = Addressables.LoadAssetAsync<GameObject>(key: "98ee933fa2ace7141b3c0948538669a6").WaitForCompletion();
+
+            ShrineHalcyonite0.transform.GetChild(2).GetComponent<CombatDirector>().enabled = false;
+            ShrineHalcyonite1.transform.GetChild(2).GetComponent<CombatDirector>().enabled = false;
+            ShrineHalcyonite0.transform.GetChild(3).GetComponent<CombatDirector>().enabled = false;
+            ShrineHalcyonite1.transform.GetChild(3).GetComponent<CombatDirector>().enabled = false;
+
         }
 
-        private static int FixPageCountRequirement(On.RoR2.DLC4CatastropheProvider.orig_GetTeamBalancedPageCount orig)
-        {
-            return Util.GetTotalPageCountFromTeam(TeamIndex.Player, true, true);
-        }
 
         public static void MissingDLCRequirements()
         {

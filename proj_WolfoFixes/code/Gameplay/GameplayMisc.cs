@@ -32,11 +32,6 @@ namespace WolfoFixes
             GameObject TankerAccelerantProjectile = Addressables.LoadAssetAsync<GameObject>(key: "e075b1933eaeb214180184c6d242f13a").WaitForCompletion();
             TankerAccelerantProjectile.GetComponent<ProjectileSimple>().lifetime = 3;
 
-            //Remove Deployable from Beetle Guard
-            //Due to some rare edge case with Collective Elites not dropping the item
-            GameObject.Destroy(Addressables.LoadAssetAsync<GameObject>(key: "5459e8ded89cd0f4d84219750a7e10ac").WaitForCompletion().GetComponent<Deployable>());
-
-
             On.RoR2.EclipseRun.HandlePostRunDestination += FixEclipseRunsKickingOutOfLobby;
         }
 

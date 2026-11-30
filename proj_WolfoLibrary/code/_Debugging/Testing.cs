@@ -16,7 +16,6 @@ namespace WolfoLibrary.Testing
         {
             if (WConfig.cfgTestLogbook.Value)
             {
-
                 Test_Logbook.CheatLogbook();
             }
             if (WConfig.cfgTestMultiplayer.Value)
@@ -29,14 +28,10 @@ namespace WolfoLibrary.Testing
             if (WConfig.cfgLoadOrder.Value)
             {
                 TestLoadOrder.Start();
-            }
-
+            } 
         }
 
-        private static NetworkConnection ServerAuthManager_FindConnectionForSteamID(On.RoR2.Networking.ServerAuthManager.orig_FindConnectionForSteamID orig, PlatformID steamId)
-        {
-            throw new System.NotImplementedException();
-        }
+ 
 
         private static void SteamworksLobbyManager_OnLobbyJoined_bool_string(On.RoR2.SteamworksLobbyManager.orig_OnLobbyJoined_bool_string orig, SteamworksLobbyManager self, bool success, string tokenReasonFailed)
         {

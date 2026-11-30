@@ -23,13 +23,6 @@ namespace WolfoFixes
     {
         public static void Start()
         {
-            //Scope Alpha fix
-            GameObject RailgunnerScopeHeavyOverlay = Addressables.LoadAssetAsync<GameObject>(key: "db5a0c21c1f689c4292ae5e292fd4f0e").WaitForCompletion();
-            UnityEngine.UI.RawImage scope = RailgunnerScopeHeavyOverlay.transform.GetChild(1).GetComponent<UnityEngine.UI.RawImage>();
-            scope.m_Color = scope.color.AlphaMultiplied(0.7f);
-            GameObject RailgunnerScopeLightOverlay = Addressables.LoadAssetAsync<GameObject>(key: "c305c2dadaa35d840bd91dd48987c55e").WaitForCompletion();
-            scope = RailgunnerScopeLightOverlay.transform.GetChild(1).GetComponent<UnityEngine.UI.RawImage>();
-            scope.m_Color = scope.color.AlphaMultiplied(0.7f);
 
             //Rachis Radius is slightly wrong, noticible on high stacks 
             GameObject RachisObject = LegacyResourcesAPI.Load<GameObject>("Prefabs/networkedobjects/DamageZoneWard");

@@ -1,4 +1,18 @@
 ```
+v1.4.6
+Fixed Unlocks not being saved in the run reports.
+Fixed Mimics being able to drop items that arent allowed to be Ethereal.
+Fixed Artifact Key being transformable by Egocentrism. (Other keys can't be)
+Fixed Faulty Conductor not being transformed into Newly Hatched Zoea.
+Fixed the wrong Lunar Wisp being in the logbook.
+Fixed Essence of Heresy not stacking it's upside.
+Fixed Soulbound Threshold alt objective requiring 6 pages instead of just Reincarnation.
+Fixed Hex/Hallowed Command Essence having swapped particle effects.
+Fixed Halcyonite Shrines sometimes spawning a wave of golems or regular enemies when a Teleporter is activated.
+"Turned to Gold" no longer shows x1, because it will never stack.
+
+```
+```
 v1.4.5
 Fixed Cauldrons being invisible on Prime Meridian on low LOD setting.
 Fixed Chat scrolling to top when respawning/reviving.
@@ -28,7 +42,6 @@ Removed the Honor fix because somehow hooking it at all breaks it.
 v.1.4.0 - DLC4
 New Fixes:
 * 3 new items descriptions being a bit wrong.
-* Totem of Sacrifice is no longer affected by Eclipse2 and Focused Convergence.
 * Hex of Greed will no longer say "??? picked up" when a dead enemy gains an item.
 * Fixes the Scavenger in the Logbook being one with less health than regular Scavs.
 

@@ -11,6 +11,7 @@ namespace WolfoLibrary
         public static ConfigEntry<bool> cfgTestMultiplayer;
         public static ConfigEntry<bool> cfgTestLogbook;
         public static ConfigEntry<bool> cfgLoadOrder;
+        public static ConfigEntry<bool> cfgShowAllRules;
 
         public static void Awake()
         {
@@ -20,6 +21,17 @@ namespace WolfoLibrary
 
         public static void InitConfig()
         {
+            cfgShowAllRules = ConfigFile.Bind(
+               "Testing",
+               "Show all rules",
+               false,
+               "Shows all rules in the game's lobby."
+            );
+            cfgShowAllRules.SettingChanged += CfgShowAllRules_SettingChanged;
+            if (RoR2.RuleCatalog.ruleShowItems.value == false)
+            {
+                RoR2.RuleCatalog.ruleShowItems.SetBool(cfgShowAllRules.Value);
+            }
             cfgTestLogbook = ConfigFile.Bind(
                "Testing",
                "Everything Logbook",
@@ -38,13 +50,13 @@ namespace WolfoLibrary
                  false,
                  "Log prints when certain events happen"
              );
-
+           
         }
 
-
-
-
-
+        private static void CfgShowAllRules_SettingChanged(object sender, System.EventArgs e)
+        {
+            RoR2.RuleCatalog.ruleShowItems.SetBool(cfgShowAllRules.Value);
+        }
     }
 
 }

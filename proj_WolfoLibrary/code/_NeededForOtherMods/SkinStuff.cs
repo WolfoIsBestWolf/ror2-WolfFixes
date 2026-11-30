@@ -1,4 +1,6 @@
-﻿using RoR2;
+﻿using HarmonyLib;
+using R2API;
+using RoR2;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.AddressableAssets;
@@ -33,6 +35,36 @@ namespace WolfoLibrary
             Addressables.LoadAssetAsync<GameObject>(key: "ff7711aebac29b148a7312a3cae20572").WaitForCompletion().transform.GetChild(0).GetChild(0).gameObject.AddComponent<OperatorGunColorReplacer>();
             Addressables.LoadAssetAsync<GameObject>(key: "de1037cdfdf9bdc4f833708daffdf33d").WaitForCompletion().AddComponent<OperatorLobbySyncDroneSkinToMainSkin>();
         }
+    
+    
+    
+        public static void LoaderSkinColoredGhosts(SkinDefParams skinDef, Material matToSet)
+        {
+            GameObject LoaderHookGhost = Addressables.LoadAssetAsync<GameObject>(key: "c08261666e0d6c24db7fdf7532f7a157").WaitForCompletion();
+            GameObject LoaderYankHookGhost = Addressables.LoadAssetAsync<GameObject>(key: "RoR2/Base/Loader/LoaderYankHookGhost.prefab").WaitForCompletion();
+
+            GameObject newHook = PrefabAPI.InstantiateClone(LoaderHookGhost, "LoaderHookGhostAlt", false);
+            GameObject newYank = PrefabAPI.InstantiateClone(LoaderYankHookGhost, "LoaderYankHookGhostAlt", false);
+
+            newHook.transform.GetChild(0).gameObject.GetComponent<MeshRenderer>().material = matToSet;
+            newYank.transform.GetChild(0).gameObject.GetComponent<MeshRenderer>().material = matToSet;
+
+            SkinDefParams.ProjectileGhostReplacement newHook1 = new SkinDefParams.ProjectileGhostReplacement
+            {
+                projectileGhostReplacementPrefab = newHook,
+                projectilePrefab = Addressables.LoadAssetAsync<GameObject>(key: "c0971df6294649e4d950080ebc24d614").WaitForCompletion(),
+            };
+            SkinDefParams.ProjectileGhostReplacement newHook2 = new SkinDefParams.ProjectileGhostReplacement
+            {
+                projectileGhostReplacementPrefab = newYank,
+                projectilePrefab = Addressables.LoadAssetAsync<GameObject>(key: "RoR2/Base/Loader/LoaderYankHook.prefab").WaitForCompletion(),
+            };
+
+
+            skinDef.projectileGhostReplacements = new SkinDefParams.ProjectileGhostReplacement[] { newHook1, newHook2 };
+        }
+    
+    
     }
 
     public class OperatorLobbySyncDroneSkinToMainSkin : MonoBehaviour

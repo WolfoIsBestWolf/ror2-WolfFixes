@@ -16,6 +16,8 @@
 		"ITEM_GHOSTONKILL_DESC": "Killing enemies has a <style=cIsDamage>7%</style> chance to <style=cIsDamage>spawn a ghost</style> of the killed enemy with <style=cIsDamage>+1500%</style> bonus damage. Lasts <style=cIsDamage>30s</style> <style=cStack>(+30s per stack)</style>.",
 		"ITEM_ITEMDROPCHANCEONKILL_DESC": "Killing a large monster will always drop an <style=cIsUtility>item</style>. (90%/<style=cIsHealing>10%</style>/<style=cIsHealth>0.1%</style>) Killing a elite has a <style=cIsUtility>5%</style> <style=cStack>(+1% per stack)</style> chance of dropping an <style=cIsUtility>item</style>.",
 		"ITEM_PHYSICSPROJECTILE_DESC" : "Every 30 seconds, Gain a <style=cIsHealing>friendly Solus unit</style> that launches itself at enemies for <style=cIsDamage>400% <style=cStack>(+400% per stack)</style> damage</style>. The unit inherits your <style=cIsUtility>movement speed items</style> and deals <style=cIsDamage>more damage the faster it moves</style>. The unit can be pet to <style=cIsHealing>cleanse negative effects</style>. Recharges after 15 seconds.",
+        "ITEM_FALLBOOTS_PICKUP" : "Nullifies fall damage. Increase jump height. Hold 'Interact' to slam down to the ground.",
+        "ITEM_FALLBOOTS_DESC" : "<style=cIsUtility>Nullifies fall damage</style>. Increase <style=cIsUtility>jump height</style>. Creates a <style=cIsDamage>5m-100m</style> radius <style=cIsDamage>kinetic explosion</style> on hitting the ground, dealing <style=cIsDamage>1000%-10000%</style> base damage that scales up with <style=cIsDamage>fall distance</style>. Recharges in <style=cIsDamage>10</style> <style=cStack>(-50% per stack)</style> seconds.",
         
 	
 		
@@ -33,7 +35,7 @@
 		
 		"ITEM_ONLEVELUPFREEUNLOCK_DESC": "<style=cIsUtility>On level up</style> gain 1 <style=cStack>(+1 per stack)</style> free purchases <style=cIsHealth>but all gold is converted to experience</style>. <style=cStack>Stacks increase experience gained.</style> Anything that costs gold is <style=cIsUtility>increased by 50%</style> <style=cStack>(+50% per stack)</style>.",		
 		"ITEM_LUNARDAGGER_DESC": "Increase base damage by <style=cIsDamage>100%</style> <style=cStack>(+100% per stack)</style>. <style=cIsHealth>Reduce maximum health by 50%</style> <style=cStack>(+50% per stack)</style>.",		
-		 
+		"ITEM_MONSTERSONSHRINEUSE_DESC" : "Using a Shrine summons <style=cIsHealth>enemies</style> <style=cStack>(+100% per stack)</style> nearby. <style=cIsUtility>Scales over time.</style>", 
 		
 		"_ITEM_BEARVOID_DESC": "<style=cIsHealing>Blocks</style> incoming damage once. Recharges after <style=cIsUtility>13.5 seconds</style> <style=cStack>(-10% per stack)</style>. <style=cIsVoid>Corrupts all Tougher Times</style>.",		
 		"ITEM_TREASURECACHEVOID_DESC": "A <style=cIsUtility>hidden cache</style> containing an item (42%/<style=cIsHealing>42%</style>/<style=cIsHealth>16%</style>) will appear in a random location <style=cIsUtility>on each stage</style>. Opening the cache <style=cIsUtility>consumes</style> this item. <style=cIsVoid>Corrupts all Rusted Keys</style>.",		
@@ -42,19 +44,12 @@
 		"ITEM_EQUIPMENTMAGAZINEVOID_PICKUP": "Gain a <style=cIsHealing>shield</style> equal to <style=cIsHealing>10%</style> of your maximum health. While you have a <style=cIsHealing>shield</style>, hitting an enemy fires a missile that deals <style=cIsDamage>40%</style> <style=cStack>(+40% per stack)</style> TOTAL damage. <style=cIsVoid>Corrupts all AtG Missile Mk. 1s</style>.",		
 		"ITEM_EQUIPMENTMAGAZINEVOID_PICKUP": "Add an extra charge of your Special skill. Reduce Special skill cooldown. <style=cIsVoid>Corrupts all Fuel Cells</style>.",		
 		"ITEM_EQUIPMENTMAGAZINEVOID_DESC": "Add <style=cIsUtility>+1</style> <style=cStack>(+1 per stack)</style> charge of your <style=cIsUtility>Special skill</style>. <style=cIsUtility>Reduces Special skill cooldown</style> by <style=cIsUtility>33%</style>. <style=cIsVoid>Corrupts all Fuel Cells</style>.",		
- 
-		
-		"ITEM_VOIDMEGACRABITEM_DESC": "Every <style=cIsUtility>60</style><style=cStack>(-50% per stack)</style> seconds, gain a random <style=cIsVoid>Void</style> ally. Can have up to <style=cIsUtility>1</style><style=cStack>(+1 per stack)</style> allies at a time. <style=cIsVoid>Corrupts all </style><style=cIsTierBoss>yellow items</style><style=cIsVoid>.</style>",		
+
 	 
-	 
-		"CURSEDBOOK_SPELL_WARPGATE_DESC": "Unlocks the ritual <style=cHumanObjective>Warp Gate</style> within the N'tormat. Conjures a <style=cIsUtility>Warp Gate</style> that can be used to <style=cIsDamage>explosively teleport</style> to anywhere you can see. On arrival, spatial backlash damages enemies for <style=cIsDamage>150% to 15000%</style> based on distance traveled and <style=cIsUtility>Freezing</style> enemies for 2s. <style=cIsUtility>Limited to 4 uses per stage.</style>",
-        "ITEM_HEXHAUNTING_DESC": "Summons a <style=cDeath>Poltergeist</style> every <style=cIsUtility>48</style> seconds <style=cStack>(-20% per stack)</style> that haunts an <style=cIsUtility>interactable</style>. Haunted interactables float and get thrown towards you, dealing damage.",
-        "ITEM_VILECENSER_DESC": "Gain upwards of a <style=cIsDamage>25%</style> chance to <style=cIsDamage>stun</style> on hit, depending on the targets remaining health. Hitting a <style=cIsDamage>stunned</style> target with a <style=cIsUtility>skill</style> releases tendrils of black smoke, dealing <style=cIsDamage>200% <style=cStack>(+100% per stack)</style></style> damage and <style=cIsDamage>chaining to all other enemies</style> within <style=cIsUtility>14m <style=cStack>(+4m per stack)</style></style>. This effect can repeat.",
-        "ITEM_GOLDENGOOSE_DESC" : "Hits that deal <style=cIsDamage>more than 400% damage</style> also turn enemies within <style=cIsUtility>10m <style=cStack>(+10m per stack)</style></style> into <style=cIsDamage>gold</style> for <style=cIsUtility>5s</style>. Enemies turned into gold are <style=cIsDamage>immobilized</style> and drop <style=cIsUtility>+50% <style=cStack>(+50% per stack)</style></style> more gold in the form of treasures. Recharges every <style=cIsUtility>10 seconds</style>.",
+		"ITEM_GOLDENGOOSE_DESC" : "Hits that deal <style=cIsDamage>more than 400% damage</style> also turn enemies within <style=cIsUtility>10m <style=cStack>(+10m per stack)</style></style> into <style=cIsDamage>gold</style> for <style=cIsUtility>5s</style>. Enemies turned into gold are <style=cIsDamage>immobilized</style> and drop <style=cIsUtility>+50% <style=cStack>(+50% per stack)</style></style> more gold in the form of treasures. Recharges every <style=cIsUtility>10 seconds</style>.",
         
 	 
 	 
-		"EQUIPMENT_JETPACK_DESC": "Sprout wings and <style=cIsUtility>fly for 15 seconds</style>. Jumping causes you to perform a dash.",		"EQUIPMENT_BFG_DESC": "Fires preon tendrils, zapping enemies within 35m for up to <style=cIsDamage>1200% damage/second</style>. On contact, detonate in an enormous 20m explosion for <style=cIsDamage>8000% damage</style>.",		"": "",		"": "",	 
 		"EQUIPMENT_BFG_DESC": "Fires preon tendrils, zapping enemies within 35m for up to <style=cIsDamage>1200% damage/second</style>. On contact, detonate in an enormous 20m explosion for <style=cIsDamage>8000% damage</style>.",
 		
 		"EQUIPMENT_CRIPPLEWARD_DESC": "<color=#FF7F7F>ALL characters</color> within have their <style=cIsUtility>movement speed slowed by 100%</style> and have their <style=cIsDamage>armor reduced by 20</style>. Can place up to <style=cIsUtility>5</style>.",
@@ -78,6 +73,7 @@
 //ITEMDROPCHANCEONKILL			Sonorous:			5% not 4%, Unmentioned Rarities
 -> Likely a code bug
 //PHYSICSPROJECTILE				Unmentioned Respawn time
+//Headstompers -> Does not mention it gives fall damage immunity.
 
 
 //NOVAONLOWHEALTH,				Genesis Loop:		15s on first stack
@@ -91,6 +87,7 @@
 
 //ONLEVELUPFREEUNLOCK			Longstanding:		Does not mention stacking increase XP gain.
 //LUNARDAGGER					ShapedGlass:		Downside isnt Red
+//Defiant Gauge										Doesnt even say it stacks
 
 //TREASURECACHEVOID				Encrusted Key:		Wrong rarities
 //BEARVOID, 					Safer Spaces: 		13.5s not 15s.
@@ -98,8 +95,6 @@
 
 //MISSILEVOID, 					Plasma Shrimp: 		40+40 not 40+50
 //EQUIPMENTMAGAZINEVOID, 		Lysate Cell: 		Unmentioned 33% Special CDR
-
-//VOIDMEGACRABITEM	 			HatchedZoea: 		Unmentioned Item Corruption (Log Only)
 
 
 
@@ -109,7 +104,6 @@
 
 
 ////Equipment
-//JETPACK						MilkyChrisalis:		MovementSpeed was removed when dashing was added iirc.
 //BFG							PreonAccumelator: 	Double both the damages that are stated.
 
 
