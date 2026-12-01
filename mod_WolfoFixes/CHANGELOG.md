@@ -1,5 +1,11 @@
 ```
-v1.4.6
+v1.4.8
+Fixed Ruin (Skill) with 0 Essence of Heresy not applying Ruin (Debuff).
+Fixed Eclipse runs counting as 2 wins for stats if HistoryFix was installed. (Because both mods fixed it in different ways)
+Added missing expansion requirement to Shrine of Compulsion
+```
+```
+v1.4.7
 Fixed Unlocks not being saved in the run reports.
 Fixed Mimics being able to drop items that arent allowed to be Ethereal.
 Fixed Artifact Key being transformable by Egocentrism. (Other keys can't be)
@@ -10,7 +16,7 @@ Fixed Soulbound Threshold alt objective requiring 6 pages instead of just Reinca
 Fixed Hex/Hallowed Command Essence having swapped particle effects.
 Fixed Halcyonite Shrines sometimes spawning a wave of golems or regular enemies when a Teleporter is activated.
 "Turned to Gold" no longer shows x1, because it will never stack.
-
+Removed removing Totem of Sacrifice being nerfed by Eclipse 2.
 ```
 ```
 v1.4.5

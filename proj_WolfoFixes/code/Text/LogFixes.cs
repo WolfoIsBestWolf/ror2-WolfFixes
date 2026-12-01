@@ -3,6 +3,8 @@ using RoR2.Stats;
 using UnityEngine;
 using UnityEngine.AddressableAssets;
 using WolfoLibrary;
+using Mono.Cecil.Cil;
+using MonoMod.Cil;
 
 namespace WolfoFixes
 {
@@ -13,10 +15,9 @@ namespace WolfoFixes
         {
             DeathRewards remove = Addressables.LoadAssetAsync<GameObject>(key: "RoR2/Base/LunarWisp/LunarWispBodyKarma.prefab").WaitForCompletion().GetComponent<DeathRewards>();
             remove.logUnlockableDef = null;
-     
-            On.RoR2.Stats.StatManager.OnServerGameOver += CountEclipseSimuAsWins;
 
-
+            IL.RoR2.Stats.StatManager.OnServerGameOver += CountEclipseSimuAsWins2;
+           
             //VoidMegaCrab too zoomed in
             //Addressables.LoadAssetAsync<GameObject>(key: "097b0e271757ce24581d4a8983d2c941").WaitForCompletion().transform.GetChild(0).GetChild(3).GetComponent<ModelPanelParameters>().maxDistance = 40;
             //Addressables.LoadAssetAsync<GameObject>(key: "285347cf04a9df04b9dada8fed09832f").WaitForCompletion().transform.GetChild(0).GetChild(3).GetComponent<ModelPanelParameters>().maxDistance = 40;
@@ -47,21 +48,26 @@ namespace WolfoFixes
 
         }
 
-        private static void CountEclipseSimuAsWins(On.RoR2.Stats.StatManager.orig_OnServerGameOver orig, Run run, GameEndingDef gameEndingDef)
+        private static void CountEclipseSimuAsWins2(MonoMod.Cil.ILContext il)
         {
-            orig(run, gameEndingDef);
-            if (gameEndingDef.isWin && run.GetType() != typeof(Run) && run.GetType() != typeof(WeeklyRun))
+            ILCursor c = new ILCursor(il);
+            if (c.TryGotoNext(MoveType.After,
+             x => x.MatchCall("System.Type", "op_Equality")
+            ))
             {
-                foreach (PlayerStatsComponent playerStatsComponent in PlayerStatsComponent.instancesList)
+                c.Emit(OpCodes.Ldarg_1);
+                c.EmitDelegate<System.Func<bool, Run, bool>>((obj, run) =>
                 {
-                    if (playerStatsComponent.playerCharacterMasterController.isConnected)
+                    if (run.GetType() != typeof(WeeklyRun))
                     {
-                        StatSheet currentStats = playerStatsComponent.currentStats;
-                        PerBodyStatDef totalWins = PerBodyStatDef.totalWins;
-                        GameObject bodyPrefab = playerStatsComponent.characterMaster.bodyPrefab;
-                        currentStats.PushStatValue(totalWins.FindStatDef(((bodyPrefab != null) ? bodyPrefab.name : null) ?? ""), 1UL);
+                        return true;
                     }
-                }
+                    return obj;
+                });
+            }
+            else
+            {
+                WolfFixes.log.LogError("IL Failed : CountEclipseSimuAsWins2");
             }
         }
 

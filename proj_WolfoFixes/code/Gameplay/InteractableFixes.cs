@@ -58,7 +58,8 @@ namespace WolfoFixes
             Addressables.LoadAssetAsync<GameObject>(key: "RoR2/DLC3/DroneScrapper/DroneScrapper.prefab").WaitForCompletion().AddComponent<ExpansionRequirementComponent>().requiredExpansion = DLC3;
             Addressables.LoadAssetAsync<GameObject>(key: "RoR2/DLC3/TripleDroneShop/TripleDroneShop.prefab").WaitForCompletion().AddComponent<ExpansionRequirementComponent>().requiredExpansion = DLC3;
             Addressables.LoadAssetAsync<GameObject>(key: "RoR2/DLC3/TemporaryItemsDistributor/TemporaryItemsShopTerminal.prefab").WaitForCompletion().AddComponent<ExpansionRequirementComponent>().requiredExpansion = DLC3;
-             
+
+            Addressables.LoadAssetAsync<GameObject>(key: "RoR2/DLC4/ShrineCompulsion/ShrineCompulsion.prefab").WaitForCompletion().AddComponent<ExpansionRequirementComponent>().requiredExpansion = DLC4;
 
         }
 

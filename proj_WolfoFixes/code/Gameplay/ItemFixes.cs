@@ -72,7 +72,11 @@ namespace WolfoFixes
                 {
                     if (dmg.attackerMaster && dmg.attackerMaster.inventory)
                     {
-                        return duration * dmg.attackerMaster.inventory.GetItemCountEffective(RoR2Content.Items.LunarSpecialReplacement);
+                        int count = dmg.attackerMaster.inventory.GetItemCountEffective(RoR2Content.Items.LunarSpecialReplacement);
+                        if (count > 0)
+                        {
+                            return duration * count;
+                        }
                     }
                     return duration;
                 });
