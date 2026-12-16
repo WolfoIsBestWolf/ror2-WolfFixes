@@ -3,6 +3,7 @@ using RoR2.Stats;
 using UnityEngine;
 using UnityEngine.AddressableAssets;
 using WolfoLibrary;
+using Mono.Cecil;
 using Mono.Cecil.Cil;
 using MonoMod.Cil;
 
@@ -52,7 +53,8 @@ namespace WolfoFixes
         {
             ILCursor c = new ILCursor(il);
             if (c.TryGotoNext(MoveType.After,
-             x => x.MatchCall("System.Type", "op_Equality")
+             //MatchCall(type, name) throws on calls without a DeclaringType (DynamicMethods emitted by other mods' IL hooks)
+             x => x.MatchCall(out MethodReference m) && m.DeclaringType?.FullName == "System.Type" && m.Name == "op_Equality"
             ))
             {
                 c.Emit(OpCodes.Ldarg_1);
